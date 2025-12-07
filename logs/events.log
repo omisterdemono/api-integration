@@ -1,0 +1,423 @@
+2025-12-07 13:09:14,488 [INFO] select pg_catalog.version()
+2025-12-07 13:09:14,489 [INFO] [raw sql] ()
+2025-12-07 13:09:14,492 [INFO] select current_schema()
+2025-12-07 13:09:14,493 [INFO] [raw sql] ()
+2025-12-07 13:09:14,495 [INFO] show standard_conforming_strings
+2025-12-07 13:09:14,495 [INFO] [raw sql] ()
+2025-12-07 13:09:14,497 [INFO] BEGIN (implicit)
+2025-12-07 13:09:14,501 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 13:09:14,502 [INFO] [generated in 0.00113s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 13:09:14,508 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 13:09:14,509 [INFO] [cached since 0.007372s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 13:09:14,510 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 13:09:14,511 [INFO] [cached since 0.00961s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 13:09:14,512 [INFO] COMMIT
+2025-12-07 13:09:14,514 [INFO] Connected to Redis
+2025-12-07 13:09:14,514 [INFO] Database tables created/checked
+2025-12-07 13:10:32,904 [INFO] Disconnected from Redis
+2025-12-07 13:11:05,973 [INFO] select pg_catalog.version()
+2025-12-07 13:11:05,974 [INFO] [raw sql] ()
+2025-12-07 13:11:05,977 [INFO] select current_schema()
+2025-12-07 13:11:05,978 [INFO] [raw sql] ()
+2025-12-07 13:11:05,980 [INFO] show standard_conforming_strings
+2025-12-07 13:11:05,980 [INFO] [raw sql] ()
+2025-12-07 13:11:05,982 [INFO] BEGIN (implicit)
+2025-12-07 13:11:05,986 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 13:11:05,987 [INFO] [generated in 0.00088s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 13:11:05,992 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 13:11:05,993 [INFO] [cached since 0.00712s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 13:11:05,995 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 13:11:05,996 [INFO] [cached since 0.0103s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 13:11:05,999 [INFO] 
+CREATE TABLE webhook_events (
+	id SERIAL NOT NULL, 
+	event VARCHAR(255) NOT NULL, 
+	payload JSON NOT NULL, 
+	received_at TIMESTAMP WITH TIME ZONE DEFAULT now(), 
+	PRIMARY KEY (id)
+)
+
+
+2025-12-07 13:11:06,000 [INFO] [no key 0.00104s] ()
+2025-12-07 13:11:06,011 [INFO] CREATE INDEX ix_webhook_events_id ON webhook_events (id)
+2025-12-07 13:11:06,012 [INFO] [no key 0.00100s] ()
+2025-12-07 13:11:06,017 [INFO] 
+CREATE TABLE exchange_rates (
+	id SERIAL NOT NULL, 
+	base_currency VARCHAR(10) NOT NULL, 
+	rates JSON NOT NULL, 
+	fetched_at TIMESTAMP WITH TIME ZONE DEFAULT now(), 
+	PRIMARY KEY (id)
+)
+
+
+2025-12-07 13:11:06,017 [INFO] [no key 0.00054s] ()
+2025-12-07 13:11:06,029 [INFO] CREATE INDEX ix_exchange_rates_id ON exchange_rates (id)
+2025-12-07 13:11:06,029 [INFO] [no key 0.00084s] ()
+2025-12-07 13:11:06,034 [INFO] COMMIT
+2025-12-07 13:11:06,036 [INFO] Connected to Redis
+2025-12-07 13:11:06,037 [INFO] Database tables created/checked
+2025-12-07 13:11:35,229 [INFO] Disconnected from Redis
+2025-12-07 16:31:09,064 [INFO] select pg_catalog.version()
+2025-12-07 16:31:09,065 [INFO] [raw sql] ()
+2025-12-07 16:31:09,068 [INFO] select current_schema()
+2025-12-07 16:31:09,068 [INFO] [raw sql] ()
+2025-12-07 16:31:09,071 [INFO] show standard_conforming_strings
+2025-12-07 16:31:09,071 [INFO] [raw sql] ()
+2025-12-07 16:31:09,073 [INFO] BEGIN (implicit)
+2025-12-07 16:31:09,077 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:31:09,078 [INFO] [generated in 0.00091s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:31:09,083 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:31:09,084 [INFO] [cached since 0.006949s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:31:09,086 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:31:09,086 [INFO] [cached since 0.009232s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:31:09,088 [INFO] COMMIT
+2025-12-07 16:31:09,090 [INFO] Connected to Redis
+2025-12-07 16:31:09,090 [INFO] Database tables created/checked
+2025-12-07 16:32:21,612 [INFO] Disconnected from Redis
+2025-12-07 16:36:37,631 [INFO] select pg_catalog.version()
+2025-12-07 16:36:37,632 [INFO] [raw sql] ()
+2025-12-07 16:36:37,634 [INFO] select current_schema()
+2025-12-07 16:36:37,635 [INFO] [raw sql] ()
+2025-12-07 16:36:37,637 [INFO] show standard_conforming_strings
+2025-12-07 16:36:37,638 [INFO] [raw sql] ()
+2025-12-07 16:36:37,640 [INFO] BEGIN (implicit)
+2025-12-07 16:36:37,644 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:36:37,646 [INFO] [generated in 0.00142s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:36:37,651 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:36:37,652 [INFO] [cached since 0.007638s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:36:37,653 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:36:37,654 [INFO] [cached since 0.009948s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:36:37,656 [INFO] COMMIT
+2025-12-07 16:36:37,657 [INFO] Connected to Redis
+2025-12-07 16:36:37,658 [INFO] Database tables created/checked
+2025-12-07 16:36:54,021 [INFO] Disconnected from Redis
+2025-12-07 16:37:20,645 [INFO] select pg_catalog.version()
+2025-12-07 16:37:20,646 [INFO] [raw sql] ()
+2025-12-07 16:37:20,649 [INFO] select current_schema()
+2025-12-07 16:37:20,650 [INFO] [raw sql] ()
+2025-12-07 16:37:20,652 [INFO] show standard_conforming_strings
+2025-12-07 16:37:20,653 [INFO] [raw sql] ()
+2025-12-07 16:37:20,655 [INFO] BEGIN (implicit)
+2025-12-07 16:37:20,659 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:37:20,660 [INFO] [generated in 0.00090s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:37:20,666 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:37:20,667 [INFO] [cached since 0.008011s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:37:20,669 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:37:20,669 [INFO] [cached since 0.01023s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:37:20,671 [INFO] 
+CREATE TABLE webhook_events (
+	id SERIAL NOT NULL, 
+	event VARCHAR(255) NOT NULL, 
+	payload JSON NOT NULL, 
+	received_at TIMESTAMP WITH TIME ZONE DEFAULT now(), 
+	PRIMARY KEY (id)
+)
+
+
+2025-12-07 16:37:20,672 [INFO] [no key 0.00076s] ()
+2025-12-07 16:37:20,689 [INFO] CREATE INDEX ix_webhook_events_id ON webhook_events (id)
+2025-12-07 16:37:20,690 [INFO] [no key 0.00146s] ()
+2025-12-07 16:37:20,696 [INFO] 
+CREATE TABLE exchange_rates (
+	id SERIAL NOT NULL, 
+	base_currency VARCHAR(10) NOT NULL, 
+	rates JSON NOT NULL, 
+	fetched_at TIMESTAMP WITH TIME ZONE DEFAULT now(), 
+	PRIMARY KEY (id)
+)
+
+
+2025-12-07 16:37:20,697 [INFO] [no key 0.00095s] ()
+2025-12-07 16:37:20,706 [INFO] CREATE INDEX ix_exchange_rates_id ON exchange_rates (id)
+2025-12-07 16:37:20,707 [INFO] [no key 0.00074s] ()
+2025-12-07 16:37:20,712 [INFO] COMMIT
+2025-12-07 16:37:20,715 [INFO] Connected to Redis
+2025-12-07 16:37:20,716 [INFO] Database tables created/checked
+2025-12-07 16:39:14,649 [INFO] Disconnected from Redis
+2025-12-07 16:39:21,485 [INFO] select pg_catalog.version()
+2025-12-07 16:39:21,486 [INFO] [raw sql] ()
+2025-12-07 16:39:21,488 [INFO] select current_schema()
+2025-12-07 16:39:21,489 [INFO] [raw sql] ()
+2025-12-07 16:39:21,491 [INFO] show standard_conforming_strings
+2025-12-07 16:39:21,492 [INFO] [raw sql] ()
+2025-12-07 16:39:21,494 [INFO] BEGIN (implicit)
+2025-12-07 16:39:21,498 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:39:21,498 [INFO] [generated in 0.00079s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:39:21,504 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:39:21,504 [INFO] [cached since 0.006851s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:39:21,506 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:39:21,506 [INFO] [cached since 0.009016s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:39:21,508 [INFO] COMMIT
+2025-12-07 16:39:21,509 [INFO] Connected to Redis
+2025-12-07 16:39:21,510 [INFO] Database tables created/checked
+2025-12-07 16:39:35,348 [INFO] Disconnected from Redis
+2025-12-07 16:42:08,022 [INFO] select pg_catalog.version()
+2025-12-07 16:42:08,024 [INFO] [raw sql] ()
+2025-12-07 16:42:08,026 [INFO] select current_schema()
+2025-12-07 16:42:08,027 [INFO] [raw sql] ()
+2025-12-07 16:42:08,029 [INFO] show standard_conforming_strings
+2025-12-07 16:42:08,029 [INFO] [raw sql] ()
+2025-12-07 16:42:08,031 [INFO] BEGIN (implicit)
+2025-12-07 16:42:08,035 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:42:08,036 [INFO] [generated in 0.00107s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:42:08,042 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:42:08,044 [INFO] [cached since 0.009117s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:42:08,046 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:42:08,047 [INFO] [cached since 0.0116s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:42:08,048 [INFO] 
+CREATE TABLE webhook_events (
+	id SERIAL NOT NULL, 
+	event VARCHAR(255) NOT NULL, 
+	payload JSON NOT NULL, 
+	received_at TIMESTAMP WITH TIME ZONE DEFAULT now(), 
+	PRIMARY KEY (id)
+)
+
+
+2025-12-07 16:42:08,049 [INFO] [no key 0.00080s] ()
+2025-12-07 16:42:08,059 [INFO] CREATE INDEX ix_webhook_events_id ON webhook_events (id)
+2025-12-07 16:42:08,060 [INFO] [no key 0.00084s] ()
+2025-12-07 16:42:08,065 [INFO] 
+CREATE TABLE exchange_rates (
+	id SERIAL NOT NULL, 
+	base_currency VARCHAR(10) NOT NULL, 
+	rates JSON NOT NULL, 
+	fetched_at TIMESTAMP WITH TIME ZONE DEFAULT now(), 
+	PRIMARY KEY (id)
+)
+
+
+2025-12-07 16:42:08,066 [INFO] [no key 0.00081s] ()
+2025-12-07 16:42:08,077 [INFO] CREATE INDEX ix_exchange_rates_id ON exchange_rates (id)
+2025-12-07 16:42:08,079 [INFO] [no key 0.00150s] ()
+2025-12-07 16:42:08,087 [INFO] COMMIT
+2025-12-07 16:42:08,090 [INFO] Connected to Redis
+2025-12-07 16:42:08,091 [INFO] Database tables created/checked
+2025-12-07 16:45:10,922 [INFO] Disconnected from Redis
+2025-12-07 16:45:17,028 [INFO] select pg_catalog.version()
+2025-12-07 16:45:17,029 [INFO] [raw sql] ()
+2025-12-07 16:45:17,031 [INFO] select current_schema()
+2025-12-07 16:45:17,032 [INFO] [raw sql] ()
+2025-12-07 16:45:17,034 [INFO] show standard_conforming_strings
+2025-12-07 16:45:17,035 [INFO] [raw sql] ()
+2025-12-07 16:45:17,037 [INFO] BEGIN (implicit)
+2025-12-07 16:45:17,041 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:45:17,042 [INFO] [generated in 0.00083s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:45:17,047 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:45:17,048 [INFO] [cached since 0.006991s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:45:17,049 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:45:17,050 [INFO] [cached since 0.009212s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:45:17,052 [INFO] COMMIT
+2025-12-07 16:45:17,054 [INFO] Connected to Redis
+2025-12-07 16:45:17,054 [INFO] Database tables created/checked
+2025-12-07 16:47:18,492 [INFO] Disconnected from Redis
+2025-12-07 16:47:24,657 [INFO] select pg_catalog.version()
+2025-12-07 16:47:24,658 [INFO] [raw sql] ()
+2025-12-07 16:47:24,660 [INFO] select current_schema()
+2025-12-07 16:47:24,661 [INFO] [raw sql] ()
+2025-12-07 16:47:24,663 [INFO] show standard_conforming_strings
+2025-12-07 16:47:24,663 [INFO] [raw sql] ()
+2025-12-07 16:47:24,665 [INFO] BEGIN (implicit)
+2025-12-07 16:47:24,669 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:47:24,670 [INFO] [generated in 0.00075s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:47:24,676 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:47:24,676 [INFO] [cached since 0.007001s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:47:24,678 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:47:24,678 [INFO] [cached since 0.009122s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:47:24,680 [INFO] COMMIT
+2025-12-07 16:47:24,681 [INFO] Connected to Redis
+2025-12-07 16:47:24,682 [INFO] Database tables created/checked
+2025-12-07 16:55:56,326 [INFO] Disconnected from Redis
+2025-12-07 16:56:10,728 [INFO] select pg_catalog.version()
+2025-12-07 16:56:10,730 [INFO] [raw sql] ()
+2025-12-07 16:56:10,732 [INFO] select current_schema()
+2025-12-07 16:56:10,733 [INFO] [raw sql] ()
+2025-12-07 16:56:10,735 [INFO] show standard_conforming_strings
+2025-12-07 16:56:10,736 [INFO] [raw sql] ()
+2025-12-07 16:56:10,738 [INFO] BEGIN (implicit)
+2025-12-07 16:56:10,742 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:56:10,742 [INFO] [generated in 0.00085s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:56:10,748 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:56:10,748 [INFO] [cached since 0.0067s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:56:10,749 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 16:56:10,751 [INFO] [cached since 0.009033s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 16:56:10,752 [INFO] 
+CREATE TABLE webhook_events (
+	id SERIAL NOT NULL, 
+	event VARCHAR(255) NOT NULL, 
+	payload JSON NOT NULL, 
+	received_at TIMESTAMP WITH TIME ZONE DEFAULT now(), 
+	PRIMARY KEY (id)
+)
+
+
+2025-12-07 16:56:10,753 [INFO] [no key 0.00058s] ()
+2025-12-07 16:56:10,764 [INFO] CREATE INDEX ix_webhook_events_id ON webhook_events (id)
+2025-12-07 16:56:10,765 [INFO] [no key 0.00081s] ()
+2025-12-07 16:56:10,770 [INFO] 
+CREATE TABLE exchange_rates (
+	id SERIAL NOT NULL, 
+	base_currency VARCHAR(10) NOT NULL, 
+	rates JSON NOT NULL, 
+	fetched_at TIMESTAMP WITH TIME ZONE DEFAULT now(), 
+	PRIMARY KEY (id)
+)
+
+
+2025-12-07 16:56:10,771 [INFO] [no key 0.00078s] ()
+2025-12-07 16:56:10,780 [INFO] CREATE INDEX ix_exchange_rates_id ON exchange_rates (id)
+2025-12-07 16:56:10,781 [INFO] [no key 0.00064s] ()
+2025-12-07 16:56:10,787 [INFO] COMMIT
+2025-12-07 16:56:10,790 [INFO] Connected to Redis
+2025-12-07 16:56:10,791 [INFO] Database tables created/checked
+2025-12-07 16:57:42,550 [INFO] BEGIN (implicit)
+2025-12-07 16:57:42,552 [INFO] INSERT INTO webhook_events (event, payload) VALUES ($1::VARCHAR, $2::JSON) RETURNING webhook_events.id, webhook_events.received_at
+2025-12-07 16:57:42,553 [INFO] [generated in 0.00079s] ('user.created', '{"user_id": 12345, "email": "test@example.com"}')
+2025-12-07 16:57:42,555 [INFO] COMMIT
+2025-12-07 16:57:42,558 [INFO] BEGIN (implicit)
+2025-12-07 16:57:42,560 [INFO] SELECT webhook_events.id, webhook_events.event, webhook_events.payload, webhook_events.received_at 
+FROM webhook_events 
+WHERE webhook_events.id = $1::INTEGER
+2025-12-07 16:57:42,561 [INFO] [generated in 0.00071s] (1,)
+2025-12-07 16:57:42,563 [INFO] Saved webhook event id=1
+2025-12-07 16:57:42,564 [INFO] ROLLBACK
+2025-12-07 17:01:40,310 [INFO] Disconnected from Redis
+2025-12-07 17:01:54,287 [INFO] select pg_catalog.version()
+2025-12-07 17:01:54,290 [INFO] [raw sql] ()
+2025-12-07 17:01:54,300 [INFO] select current_schema()
+2025-12-07 17:01:54,302 [INFO] [raw sql] ()
+2025-12-07 17:01:54,309 [INFO] show standard_conforming_strings
+2025-12-07 17:01:54,312 [INFO] [raw sql] ()
+2025-12-07 17:01:54,318 [INFO] BEGIN (implicit)
+2025-12-07 17:01:54,333 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 17:01:54,335 [INFO] [generated in 0.00308s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 17:01:54,359 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 17:01:54,362 [INFO] [cached since 0.02945s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 17:01:54,369 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 17:01:54,373 [INFO] [cached since 0.04112s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 17:01:54,380 [INFO] COMMIT
+2025-12-07 17:01:54,384 [INFO] Connected to Redis
+2025-12-07 17:01:54,386 [INFO] Database tables created/checked
+2025-12-07 17:05:24,352 [INFO] Disconnected from Redis
+2025-12-07 17:05:38,197 [INFO] select pg_catalog.version()
+2025-12-07 17:05:38,200 [INFO] [raw sql] ()
+2025-12-07 17:05:38,209 [INFO] select current_schema()
+2025-12-07 17:05:38,212 [INFO] [raw sql] ()
+2025-12-07 17:05:38,219 [INFO] show standard_conforming_strings
+2025-12-07 17:05:38,222 [INFO] [raw sql] ()
+2025-12-07 17:05:38,230 [INFO] BEGIN (implicit)
+2025-12-07 17:05:38,244 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 17:05:38,247 [INFO] [generated in 0.00307s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 17:05:38,273 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 17:05:38,276 [INFO] [cached since 0.03173s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 17:05:38,283 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 17:05:38,286 [INFO] [cached since 0.04185s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 17:05:38,292 [INFO] COMMIT
+2025-12-07 17:05:38,297 [INFO] Connected to Redis
+2025-12-07 17:05:38,299 [INFO] Database tables created/checked
+2025-12-07 17:05:49,560 [INFO] BEGIN (implicit)
+2025-12-07 17:05:49,570 [INFO] INSERT INTO webhook_events (event, payload) VALUES ($1::VARCHAR, $2::JSON) RETURNING webhook_events.id, webhook_events.received_at
+2025-12-07 17:05:49,573 [INFO] [generated in 0.00318s] ('user.created', '{"id": 123, "name": "Alice"}')
+2025-12-07 17:05:49,583 [INFO] COMMIT
+2025-12-07 17:05:49,592 [INFO] BEGIN (implicit)
+2025-12-07 17:05:49,600 [INFO] SELECT webhook_events.id, webhook_events.event, webhook_events.payload, webhook_events.received_at 
+FROM webhook_events 
+WHERE webhook_events.id = $1::INTEGER
+2025-12-07 17:05:49,603 [INFO] [generated in 0.00325s] (2,)
+2025-12-07 17:05:49,612 [INFO] ROLLBACK
+2025-12-07 17:07:01,134 [INFO] Disconnected from Redis
+2025-12-07 17:10:46,320 [INFO] select pg_catalog.version()
+2025-12-07 17:10:46,323 [INFO] [raw sql] ()
+2025-12-07 17:10:46,331 [INFO] select current_schema()
+2025-12-07 17:10:46,334 [INFO] [raw sql] ()
+2025-12-07 17:10:46,341 [INFO] show standard_conforming_strings
+2025-12-07 17:10:46,344 [INFO] [raw sql] ()
+2025-12-07 17:10:46,350 [INFO] BEGIN (implicit)
+2025-12-07 17:10:46,367 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 17:10:46,372 [INFO] [generated in 0.00488s] ('webhook_events', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 17:10:46,395 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 17:10:46,398 [INFO] [cached since 0.03137s ago] ('exchange_rates', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 17:10:46,403 [INFO] SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2025-12-07 17:10:46,406 [INFO] [cached since 0.03909s ago] ('weather', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2025-12-07 17:10:46,411 [INFO] COMMIT
+2025-12-07 17:10:46,416 [INFO] Connected to Redis
+2025-12-07 17:10:46,419 [INFO] Database tables created/checked
